@@ -1,0 +1,111 @@
+:root {
+  background: #f33b15;
+  color: white;
+  --logo: min(318px, 90vw);
+  --badge: 44px;
+  --gap: 17px;
+  --space: 36px;
+  --lift: 18px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: var(--space);
+  padding-block: 24px calc(24px + 2 * var(--lift));
+}
+
+h1 {
+  margin: 0;
+  width: var(--logo);
+  transform: translateX(-3px);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stores {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.stores a {
+  display: grid;
+  place-items: center;
+  height: var(--badge);
+  border-radius: calc(var(--badge) * .18);
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#ios { width: calc(var(--badge) * 119.66407 / 40); }
+/* Official Google Play badges have different transparent margins by locale. */
+#android {
+  width: calc(var(--badge) * 646 / 192);
+  grid-template: 100% / 100%;
+}
+#android img { width: calc(var(--badge) * 646 / 192); }
+#android:lang(en) { width: calc(var(--badge) * 564 / 168); }
+#android:lang(en) img { width: calc(var(--badge) * 646 / 168); }
+
+.stores a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.stores a:active { transform: scale(.975); }
+
+.stores span {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  background: #100f0f;
+  font: 600 calc(var(--badge) * .405)/1.12 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.stores small {
+  color: #e4e2df;
+  font-size: .61em;
+  font-weight: 450;
+  letter-spacing: .015em;
+}
+
+@media (min-width: 600px) and (min-height: 410px) {
+  :root {
+    --logo: 476px;
+    --badge: 58px;
+    --gap: 24px;
+    --space: 48px;
+    --lift: 15px;
+  }
+}
+
+@media (max-width: 330px) {
+  :root { --badge: 40px; --gap: 14px; }
+}
+
+@media (max-width: 295px) {
+  .stores { flex-direction: column; }
+}
+
+@media (max-height: 340px) {
+  :root { --lift: 0px; --space: 22px; --logo: min(270px, 90vw); }
+}
