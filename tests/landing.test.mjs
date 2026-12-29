@@ -10,7 +10,7 @@ const landing = read("index.html");
 const fallback = "https://treb.la/";
 const listings = {
   ios: "https://apps.apple.com/br/app/test/id123456789",
-  android: "https://play.google.com/store/apps/details?id=org.example.test"
+  android: "https://play.google.com/store/apps/details?id=trebla.pulso"
 };
 
 function chooseLanguage(search, languages) {
@@ -53,6 +53,10 @@ test("Both destinations are placeholders or official store listings", () => {
   assert.deepEqual(anchors.map(([, , id]) => id), ["ios", "android"]);
   assert.equal(landing.match(/<a /g).length, 2);
   const addresses = Object.fromEntries(anchors.map(([, href, id]) => [id, href]));
+  if (addresses.android !== fallback) {
+    const play = new URL(addresses.android);
+    assert.deepEqual(play.searchParams.getAll("id"), ["trebla.pulso"]);
+  }
   for (const [id, link] of Object.entries(renderStores("pt-BR", addresses))) {
     if (!link.image) assert.equal(link.href, fallback, id);
   }

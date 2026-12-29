@@ -19,7 +19,7 @@ A preferência de idioma vem do navegador. Para compartilhar uma versão especí
 Edite somente o `href` do link correspondente em [public/index.html](public/index.html). Enquanto o endereço for [treb.la](https://treb.la/), o botão informa que o lançamento será em breve.
 
 - `id="ios"` recebe a URL oficial do app em `apps.apple.com`, com o ID numérico.
-- `id="android"` recebe a URL oficial do app em `play.google.com/store/apps/details`, com o parâmetro `id`.
+- `id="android"` recebe `https://play.google.com/store/apps/details?id=trebla.pulso` quando a ficha estiver publicada.
 
 Cada URL de loja ativa seu próprio selo localizado. Os arquivos em [assets](public/assets/) vêm do [App Store Marketing Tools](https://toolbox.marketingtools.apple.com/app-store/) e do [Google Play](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/). Preserve proporções e margens originais. Confira cada endereço na loja antes de publicar.
 
